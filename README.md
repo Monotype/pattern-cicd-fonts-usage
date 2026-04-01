@@ -1,3 +1,2 @@
-# pattern-cicd-fonts-usage
-
-CI/CD pattern for validating font usage and avoiding redistribution.
+# pattern-cicd-fonts-usage runnable scaffold
+Minimal runnable implementation placeholder.
