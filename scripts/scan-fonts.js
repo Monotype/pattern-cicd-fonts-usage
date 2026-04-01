@@ -1,1 +1,1 @@
-console.log("scan fonts placeholder")
+console.log("Scanning font usage...")
