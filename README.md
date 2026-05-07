@@ -1,52 +1,33 @@
-# <PATTERN> Pattern
-_Authoritative, license-safe implementation example_
+# pattern-cicd-fonts-usage
 
-This repository is one of Monotype’s official **Font Implementation Patterns**.
-It demonstrates **best-practice, license-safe usage** of Monotype fonts in
-<DESCRIPTION>.
+> Advisory font scanning for CI/CD pipelines.
 
-## 🔍 Scenario Covered
-- Clear, explicit rules for license-safe usage.
-- Demonstration app showing the correct and incorrect approaches.
-- No CDN redistribution.
-- Self-hosted licensed fonts.
-- Cross-linking to canonical reference rules.
+This repository provides a starting-point script and GitHub Actions workflow for surfacing font file usage in CI. It is designed to be copied into your own project — not run against this repository, which intentionally contains no font files.
 
-## 🧭 Reference: Canonical Implementation Truths
-All authoritative guidance lives in:
+## What this pattern demonstrates
 
-👉 https://github.com/Monotype/reference-fonts-implementation
+- `scripts/scan-fonts.js` — a Node.js script that detects font files in a repository or build output and warns when they appear in locations commonly associated with redistribution (`dist/`, `build/`, `public/`, etc.)
+- `.github/workflows/ci.yml` — a GitHub Actions workflow that runs the scanner on every push
 
-This repository implements those truths for the <PATTERN> scenario.
+## Canonical assertions implemented
 
-## 🔗 Related Patterns
-- Next.js: https://github.com/Monotype/pattern-nextjs-webfonts  
-- React: https://github.com/Monotype/pattern-react-webfonts  
-- SaaS embedding: https://github.com/Monotype/pattern-saas-fonts-embedding  
-- CI/CD: https://github.com/Monotype/pattern-cicd-fonts-usage  
-- Variable fonts: https://github.com/Monotype/pattern-variable-fonts-usage  
+This pattern implements the following assertion from [reference-fonts-implementation](https://github.com/Monotype/reference-fonts-implementation):
 
-## 📘 Documentation Hub
-Full documentation, including scenario matrices and developer guides:
+- `bd-001` — self-hosted fonts integrate into CI/CD pipelines as versioned static assets
 
-👉 <Your Docs Hub URL>
+## Usage
 
-## 🏗️ Runnable Example
-See `/app`, `/src`, `/demo`, or `/server`, depending on this pattern.
+Run the scanner locally against any repository:
 
-## 🧪 CI & Validation
-This repository includes:
-- Build & lint verification
-- Optional font scanning guardrails
-- Pattern-specific validation steps
+```bash
+node scripts/scan-fonts.js
+```
 
-## 📄 License
-Content © Monotype. Licensed documentation and pattern examples are provided
-for educational and interoperability purposes.
+To integrate into your own CI pipeline, copy `.github/workflows/ci.yml` and `scripts/scan-fonts.js` into your project. The workflow runs the scanner on every push and emits advisory warnings — it never fails the build.
 
-## 📣 Support
-Use GitHub Discussions (Q&A category):
-> https://github.com/Monotype/<pattern-repo>/discussions
+## Requirements
+
+- Node.js 18+ (no dependencies — uses built-in `fs` and `path` modules only)
 
 ## Purpose and Scope
 
@@ -84,3 +65,18 @@ Teams are encouraged to adapt this script based on their needs, for example:
 - Failing builds instead of warning
 - Restricting allowed directories
 - Integrating organization‑specific policy or authentication
+
+## Related patterns
+
+- [pattern-nextjs-webfonts](https://github.com/Monotype/pattern-nextjs-webfonts) — Next.js build-time font loading via `next/font/local`
+- [pattern-react-webfonts](https://github.com/Monotype/pattern-react-webfonts) — React component library with CSS variable delivery
+- [pattern-saas-fonts-embedding](https://github.com/Monotype/pattern-saas-fonts-embedding) — server-controlled font endpoints
+- [pattern-variable-fonts-usage](https://github.com/Monotype/pattern-variable-fonts-usage) — variable font axes via CSS
+
+## Support
+
+Use GitHub Discussions (Q&A category) for questions about this pattern.
+
+## License
+
+Code in this repository is provided for educational and interoperability purposes. Font files are not included. Canonical guidance © Monotype Imaging Inc.
