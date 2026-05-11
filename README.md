@@ -1,5 +1,33 @@
-# pattern-cicd-fonts-usage runnable scaffold
-Minimal runnable implementation placeholder.
+# pattern-cicd-fonts-usage
+
+> Advisory font scanning for CI/CD pipelines.
+
+This repository provides a starting-point script and GitHub Actions workflow for surfacing font file usage in CI. It is designed to be copied into your own project — not run against this repository, which intentionally contains no font files.
+
+## What this pattern demonstrates
+
+- `scripts/scan-fonts.js` — a Node.js script that detects font files in a repository or build output and warns when they appear in locations commonly associated with redistribution (`dist/`, `build/`, `public/`, etc.)
+- `.github/workflows/ci.yml` — a GitHub Actions workflow that runs the scanner on every push
+
+## Canonical assertions implemented
+
+This pattern implements the following assertion from [reference-fonts-implementation](https://github.com/Monotype/reference-fonts-implementation):
+
+- `bd-001` — self-hosted fonts integrate into CI/CD pipelines as versioned static assets
+
+## Usage
+
+Run the scanner locally against any repository:
+
+```bash
+node scripts/scan-fonts.js
+```
+
+To integrate into your own CI pipeline, copy `.github/workflows/ci.yml` and `scripts/scan-fonts.js` into your project. The workflow runs the scanner on every push and emits advisory warnings — it never fails the build.
+
+## Requirements
+
+- Node.js 18+ (no dependencies — uses built-in `fs` and `path` modules only)
 
 ## Purpose and Scope
 
@@ -37,3 +65,18 @@ Teams are encouraged to adapt this script based on their needs, for example:
 - Failing builds instead of warning
 - Restricting allowed directories
 - Integrating organization‑specific policy or authentication
+
+## Related patterns
+
+- [pattern-nextjs-webfonts](https://github.com/Monotype/pattern-nextjs-webfonts) — Next.js build-time font loading via `next/font/local`
+- [pattern-react-webfonts](https://github.com/Monotype/pattern-react-webfonts) — React component library with CSS variable delivery
+- [pattern-saas-fonts-embedding](https://github.com/Monotype/pattern-saas-fonts-embedding) — server-controlled font endpoints
+- [pattern-variable-fonts-usage](https://github.com/Monotype/pattern-variable-fonts-usage) — variable font axes via CSS
+
+## Support
+
+Use GitHub Discussions (Q&A category) for questions about this pattern.
+
+## License
+
+Code in this repository is provided for educational and interoperability purposes. Font files are not included. Canonical guidance © Monotype Imaging Inc.
