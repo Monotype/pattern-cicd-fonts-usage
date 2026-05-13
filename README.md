@@ -6,7 +6,7 @@ This repository provides a starting-point script and GitHub Actions workflow for
 
 ## What this pattern demonstrates
 
-- `scripts/scan-fonts.js` — a Node.js script that detects font files in a repository or build output and warns when they appear in locations commonly associated with redistribution (`dist/`, `build/`, `public/`, etc.)
+- `scripts/scan-fonts.js` — a Node.js script that detects font files in a repository or build output and warns when they appear in locations commonly associated with redistribution (`dist/`, `build/`, `public/`, `.next/`, `coverage/`, `storybook-static/`, etc.)
 - `.github/workflows/ci.yml` — a GitHub Actions workflow that runs the scanner on every push
 
 ## Canonical assertions implemented
@@ -39,6 +39,10 @@ The included `scan-fonts.js` script is intentionally minimal and advisory:
 - It evaluates *where* those files appear in a repository or build output
 - It emits warnings when fonts appear in locations commonly associated with redistribution
 
+### Heuristic coverage
+
+The built-in path segments are a **starter set** (for example `dist`, `build`, `out`, `public`, `.next`, `storybook-static`, `coverage`). They are **not exhaustive**: custom `outDir` values, CDN output folders, mobile build artifacts, or other stacks may need entries when you adapt the script.
+
 ### What This Pattern Does Not Do
 
 This example does **not**:
@@ -64,6 +68,7 @@ This pattern shows how teams can:
 Teams are encouraged to adapt this script based on their needs, for example:
 - Failing builds instead of warning
 - Restricting allowed directories
+- Adding path segments for stacks you ship (see **Heuristic coverage** above)
 - Integrating organization‑specific policy or authentication
 
 ## Related patterns
@@ -79,4 +84,4 @@ Use GitHub Discussions (Q&A category) for questions about this pattern.
 
 ## License
 
-Code in this repository is provided for educational and interoperability purposes. Font files are not included. Canonical guidance © Monotype Imaging Inc.
+Sample application **code** in this repository is licensed under the [MIT License](LICENSE). Canonical assertion text in [reference-fonts-implementation](https://github.com/Monotype/reference-fonts-implementation) remains subject to that repository’s terms.
