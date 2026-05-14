@@ -1,9 +1,21 @@
+# Basic font scanning
+
 name: CI
-on: [push]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 jobs:
-  build:
+  font-scan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+
       - name: Scan fonts
         run: node scripts/scan-fonts.js
